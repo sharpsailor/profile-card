@@ -1,0 +1,497 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jitender Singh | Software Engineer</title>
+<meta name="description" content="Jitender Singh is a software engineer in Noida, India, building backend systems and AI agents on AWS with Python and Terraform.">
+<meta name="theme-color" content="#e5f0fc">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23115e59'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='18' fill='white'%3EJS%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #e5f0fc;
+    --paper: #f9fcff;
+    --strip: #e4effe;
+    --ink: #102e51;
+    --muted: #385777;
+    --accent: #064fba;
+    --rule: #9ab7da;
+    --grid: #215fab19;
+    --ok: #00664e;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #060a09;
+    --paper: #0c1211;
+    --strip: #121f1a;
+    --ink: #edf9f0;
+    --muted: #afc6bb;
+    --accent: #68ff99;
+    --rule: #385646;
+    --grid: #68ff9909;
+    --ok: #68ff99;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(10px, 3vw, 48px);
+    background-color: var(--page);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font: 1rem/1.6 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .stage {
+    width: min(100%, 560px);
+    min-width: 0;
+  }
+  main {
+    position: relative;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 5px 6px 0 var(--grid), 0 24px 70px #071a3621;
+  }
+  p, h1, ul { margin: 0 }
+  svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
+  button, a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: inherit;
+    color: var(--accent);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    border-radius: 5px;
+    min-height: 44px;
+  }
+  :is(button, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+  :is(button, a):hover { background-color: var(--strip) }
+  .top, footer, .identity, .actions, .meta, .location, .availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top, footer {
+    justify-content: space-between;
+    padding: 4px 14px;
+    font-size: .8125rem;
+    background: var(--strip);
+    color: var(--muted);
+  }
+  .top { border-bottom: 1px solid var(--rule); border-radius: 11px 11px 0 0 }
+  .dots { display: flex; gap: 6px }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent) }
+  .dots i:nth-child(2) { opacity: .6 }
+  .dots i:last-child { opacity: .3 }
+  #theme { width: 44px; flex: none }
+  :is(#theme, #clock):hover:not(:focus-visible) { outline: 1px solid var(--accent) }
+  #theme[aria-pressed="true"] .moon, #theme[aria-pressed="false"] .sun { display: none }
+  .workspace { padding: clamp(16px, 4vw, 44px); display: grid; gap: 26px }
+  .workspace > * { min-width: 0 }
+  .cmd { font-weight: 700; font-size: .875rem; color: var(--muted) }
+  .cmd span { color: var(--accent); margin-right: 8px }
+  .identity { margin: 20px 0 16px; gap: 14px; flex-wrap: wrap }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: var(--accent);
+    background: var(--strip);
+    border: 1px solid;
+    font-size: 1.375rem;
+    font-weight: bold;
+    border-radius: 6px;
+  }
+  h1 { font-size: clamp(1.6rem, 6.6vw, 2.5rem); line-height: 1.16; letter-spacing: -.065em }
+  .role { font-size: 1.0625rem; color: var(--accent); font-weight: bold; margin-top: 4px }
+  .meta { flex-wrap: wrap; gap: 6px 18px; font-size: .8125rem; color: var(--muted) }
+  .location, .availability { gap: 6px }
+  .location svg { width: 15px; height: 15px }
+  .availability { color: var(--ok) }
+  .availability::before {
+    content: ""; width: 8px; height: 8px; background: currentColor;
+    border-radius: 50%; box-shadow: 0 0 0 3px var(--strip);
+  }
+  .bio { margin-top: 20px; font-size: .9375rem; line-height: 1.75 }
+  .cursor { display: inline-block; width: .55em; height: 1em; vertical-align: -.12em; background: var(--accent) }
+  ul { list-style: none; padding: 0; margin-top: 10px }
+  li + li { border-top: 1px dashed var(--rule) }
+  .skill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32%;
+    text-align: left;
+    width: 100%;
+    min-height: 48px;
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: bold;
+  }
+  .skill:is(:hover, :focus) { color: var(--accent) }
+  .estimate { float: right; font-size: .75rem; font-weight: normal }
+  .bar {
+    height: 12px;
+    background: var(--rule);
+    mask: repeating-linear-gradient(90deg, transparent 0 1px, black 1px calc(10% - 1px), transparent calc(10% - 1px) 10%);
+  }
+  .bar::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    width: var(--level);
+    transform-origin: left;
+  }
+  .readout { display: grid; padding-top: 16px }
+  .readout > * { grid-area: 1 / 1 }
+  .descriptions { align-self: start }
+  .descriptions p { font-size: .8125rem; color: var(--muted) }
+  .readout:has(p:not([hidden]).summary) .contact { visibility: hidden }
+  #email { margin: 10px 0 14px; user-select: all; font-size: clamp(.8125rem, 2vw, .9375rem) }
+  .actions { flex-wrap: wrap; gap: 8px }
+  #copy { background: var(--accent); color: var(--paper); flex: 1 1 140px; font-size: .875rem; font-weight: bold }
+  #copy:hover { text-decoration: underline }
+  .actions a { width: 44px; border: 1px solid var(--accent) }
+  .actions a svg { fill: currentColor; stroke: none }
+  [role="status"] { color: var(--ok) }
+  footer:has([role="status"]:not(:empty)) .path, [role="status"]:empty { position: absolute; clip-path: inset(50%) }
+  footer { border-top: 1px solid var(--rule); border-radius: 0 0 11px 11px; flex-wrap: wrap; font-size: .75rem }
+  #clock { font-size: inherit; gap: 6px; padding-inline: 4px }
+  #clock svg { width: 14px; height: 14px; fill: currentColor; stroke: none }
+  .paused .pause, body:not(.paused) .play { display: none }
+  @media (min-width: 768px) {
+    .stage { width: min(100%, 1040px) }
+    .workspace { grid-template-columns: 1.12fr 1fr; gap: 0 }
+    header { padding-right: min(3vw, 44px) }
+    .details { border-left: 1px solid var(--rule); padding-left: clamp(22px, 3vw, 44px) }
+    h1 { font-size: clamp(1.6rem, 3.3vw, 2.625rem) }
+    .top, footer { padding-inline: 24px }
+  }
+  @keyframes fill { from { transform: scaleX(0) } }
+  @keyframes blink { 50% { opacity: .15 } }
+  @media (prefers-reduced-motion: no-preference) {
+    body { transition: background-color 200ms ease }
+    .cursor { animation: blink 1.2s ease-in-out infinite }
+    .paused .cursor { animation-play-state: paused }
+    .bar::before { animation: fill .65s ease-out }
+  }
+  ::highlight(pending) { color: transparent }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    main {
+      --light: 27 113 255;
+      transition: transform 420ms cubic-bezier(.2,.7,.2,1);
+    }
+    [data-theme="dark"] main { --light: 104 255 153 }
+    .tracking main {
+      transform: perspective(1700px) rotate3d(var(--axis-x), var(--axis-y), 0, var(--angle));
+      transition-duration: 145ms;
+    }
+    main::before, main::after, .skill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 240ms ease;
+    }
+    main::before, main::after { z-index: 1 }
+    main::before {
+      background: radial-gradient(260px circle at var(--x) var(--y), rgb(var(--light) / .085), transparent);
+    }
+    main::after, .skill::after {
+      padding: 2px;
+      background: radial-gradient(175px circle at var(--x) var(--y), rgb(var(--light) / .92), transparent);
+      mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+      mask-composite: exclude;
+    }
+    .tracking main::before, .tracking main::after, .tracking .skill::after { opacity: 1 }
+    .skill { position: relative }
+    .skill::after { padding: 1px }
+    .tracking .skill {
+      background-image: radial-gradient(145px circle at var(--x) var(--y), rgb(var(--light) / .11), transparent);
+    }
+    .actions > * { transition: translate 260ms ease-out }
+    .tracking .actions > :not(:focus-visible) {
+      translate: var(--pull-x, 0px) var(--pull-y, 0px);
+      transition-duration: 125ms;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+<main>
+  <div class="top">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>sharpsailor@noida:~</span>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </div>
+  <div class="workspace">
+    <header>
+      <p class="cmd"><span aria-hidden="true">$</span>whoami</p>
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">JS</div>
+        <div>
+          <h1>Jitender Singh</h1>
+          <p class="role">Software Engineer</p>
+        </div>
+      </div>
+      <div class="meta">
+        <p class="location">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Noida, India
+        </p>
+        <p class="availability">Open to work</p>
+      </div>
+      <p class="bio">Software engineer building backend systems and AI agents on AWS.<br>I like turning messy requirements into reliable, well-tested software, and shipping it with clean infrastructure as code. <span class="cursor" aria-hidden="true"></span></p>
+    </header>
+    <div class="details">
+      <p class="cmd"><small class="estimate">estimates</small><span aria-hidden="true">$</span>skills --list</p>
+      <div class="skill-group">
+        <ul aria-label="Technical skills">
+          <li><button type="button" class="skill" aria-describedby="python"><span>Python</span><span class="bar" role="img" aria-label="Estimated proficiency 85 percent" style="--level: 85%"></span></button></li>
+          <li><button type="button" class="skill" aria-describedby="aws"><span>AWS &amp; Terraform</span><span class="bar" role="img" aria-label="Estimated proficiency 80 percent" style="--level: 80%"></span></button></li>
+          <li><button type="button" class="skill" aria-describedby="agents"><span>AI/LLM Agents</span><span class="bar" role="img" aria-label="Estimated proficiency 75 percent" style="--level: 75%"></span></button></li>
+        </ul>
+        <div class="readout">
+          <p class="cmd contact"><span aria-hidden="true">$</span>contact --show</p>
+          <div class="descriptions">
+            <p class="summary" id="python" hidden>I build Python services.</p>
+            <p class="summary" id="aws" hidden>I manage AWS with Terraform.</p>
+            <p class="summary" id="agents" hidden>I build agents that use tools.</p>
+          </div>
+        </div>
+      </div>
+      <p id="email">jitendersinghconnect@gmail.com</p>
+      <div class="actions">
+        <button id="copy">
+          <span aria-hidden="true">$</span>
+          Copy Email
+        </button>
+        <a href="https://github.com/sharpsailor" aria-label="Jitender Singh on GitHub" title="GitHub">
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/jitendersinghconnect/" aria-label="Jitender Singh on LinkedIn" title="LinkedIn">
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM3.6 2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM2.4 6H4.8v7.6H2.4ZM6.3 6h2.3v1c.5-.8 1.3-1.2 2.4-1.2 2 0 2.7 1.3 2.7 3.5v4.3h-2.4V9.5c0-1.1-.3-1.7-1.2-1.7-1 0-1.4.7-1.4 1.8v4H6.3Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span class="path" aria-hidden="true">~/profile</span>
+    <span role="status"></span>
+    <button type="button" id="clock" aria-label="Pause uptime and cursor" aria-describedby="uptime">
+      <svg aria-hidden="true" viewBox="0 0 16 16">
+        <path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+        <path class="play" d="M3 2l11 6-11 6z"/>
+      </svg>
+      uptime <span id="uptime" role="timer">00:00:00</span>
+    </button>
+  </footer>
+</main>
+</div>
+<script>
+  const toggle = document.querySelector('#theme');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem('profile-theme'); } catch { /* Storage may be blocked. */ }
+
+  function renderTheme() {
+    const dark = preference ? preference === 'dark' : system.matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+    toggle.setAttribute('aria-pressed', String(dark));
+  }
+  renderTheme();
+  system.addEventListener('change', renderTheme);
+  toggle.addEventListener('click', () => {
+    preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    renderTheme();
+    try { localStorage.setItem('profile-theme', preference); } catch { /* Keep this session's choice. */ }
+  });
+
+  const skills = document.querySelectorAll('.skill');
+  function showDescription(active) {
+    for (const skill of skills) {
+      const description = document.getElementById(skill.getAttribute('aria-describedby'));
+      description.hidden = skill !== active;
+    }
+  }
+  for (const skill of skills) {
+    skill.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') showDescription(skill);
+    });
+
+    skill.addEventListener('focus', () => showDescription(skill));
+    skill.addEventListener('click', () => {
+      skill.focus({ preventScroll: true });
+      showDescription(skill);
+    });
+    skill.addEventListener('blur', () => showDescription(null));
+  }
+
+  document.querySelector('.skill-group').addEventListener('pointerleave', () => {
+    showDescription(document.activeElement);
+  });
+
+  const email = document.querySelector('#email');
+  const feedback = document.querySelector('[role="status"]');
+  let timer;
+  document.querySelector('#copy').addEventListener('click', async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      copied = true;
+    } catch {
+      // Local files may lack clipboard access. Keep the address selected if copying fails.
+      const selection = window.getSelection();
+      selection.selectAllChildren(email);
+      try { copied = document.execCommand('copy'); } catch { /* Manual copy below. */ }
+      if (copied) selection.removeAllRanges();
+    }
+    clearTimeout(timer);
+    feedback.textContent = copied ? '✓ copied' : 'Copy the selected address using your device’s Copy command.';
+    if (copied) timer = setTimeout(() => { feedback.textContent = ''; }, 2200);
+  });
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clock = document.querySelector('#clock');
+  const uptime = document.querySelector('#uptime');
+  let interval;
+  function tick() {
+    const seconds = Math.floor(performance.now() / 1000);
+    uptime.textContent = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map(value => String(value).padStart(2, '0')).join(':');
+  }
+  function pauseUpdates(paused) {
+    clearInterval(interval);
+    document.body.classList.toggle('paused', paused);
+    clock.setAttribute('aria-label', paused ? 'Resume uptime and cursor' : 'Pause uptime and cursor');
+    if (!paused) {
+      tick();
+      interval = setInterval(tick, 1000);
+    }
+  }
+  pauseUpdates(motion.matches);
+  clock.addEventListener('click', () => pauseUpdates(!document.body.classList.contains('paused')));
+  motion.addEventListener('change', () => pauseUpdates(motion.matches));
+
+  // Hide only the pending glyphs. The full text stays in the accessibility tree.
+  if (!motion.matches && window.Highlight && CSS.highlights) {
+    const ranges = [...document.querySelectorAll('h1, .role, .bio')]
+      .flatMap(el => [...el.childNodes]).filter(node => node.nodeType === Node.TEXT_NODE)
+      .map(node => {
+        const range = new Range();
+        range.selectNodeContents(node);
+        return range;
+      });
+    const pending = new Highlight(...ranges);
+    CSS.highlights.set('pending', pending);
+    const start = performance.now();
+    function type(now) {
+      let elapsed = now - start;
+      for (const range of ranges) {
+        const node = range.endContainer;
+        const delay = node.length < 25 ? 12 : 4;
+        range.setStart(node, Math.min(node.length, Math.max(0, Math.floor(elapsed / delay))));
+        elapsed -= node.length * delay;
+      }
+      if (elapsed < 0 && !motion.matches && !document.body.classList.contains('paused')) {
+        requestAnimationFrame(type);
+      } else {
+        CSS.highlights.delete('pending');
+      }
+    }
+    requestAnimationFrame(type);
+  }
+  // Keep the hit area stationary while the window tilts inside it.
+  const stage = document.querySelector('.stage');
+  const card = stage.querySelector('main');
+  const magnets = [...document.querySelectorAll('.actions > *')];
+  const interactive = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+  let pointerX, pointerY;
+
+  function rest() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    stage.classList.remove('tracking');
+  }
+
+  function paintPointer() {
+    frame = 0;
+    const bounds = stage.getBoundingClientRect();
+    const x = (pointerX - bounds.left) / bounds.width * 2 - 1;
+    const y = (pointerY - bounds.top) / bounds.height * 2 - 1;
+    const distance = Math.hypot(x, y);
+    const rows = [...skills].map(skill => skill.getBoundingClientRect());
+    // main is the positioned parent. Layout offsets exclude tilt and magnetic translation.
+    const buttons = magnets.map(button => ({
+      left: bounds.left + card.clientLeft + button.offsetLeft,
+      top: bounds.top + card.clientTop + button.offsetTop,
+      width: button.offsetWidth,
+      height: button.offsetHeight
+    }));
+
+    function light(element, rect) {
+      element.style.setProperty('--x', (pointerX - rect.left) + 'px');
+      element.style.setProperty('--y', (pointerY - rect.top) + 'px');
+    }
+    light(stage, bounds);
+    stage.style.setProperty('--axis-x', -y);
+    stage.style.setProperty('--axis-y', x);
+    stage.style.setProperty('--angle', Math.min(6, distance * 4) + 'deg');
+    skills.forEach((skill, index) => light(skill, rows[index]));
+    magnets.forEach((button, index) => {
+      const rect = buttons[index];
+      const dx = pointerX - rect.left - rect.width / 2;
+      const dy = pointerY - rect.top - rect.height / 2;
+      const radius = rect.width / 2 + 45;
+      const d = Math.hypot(dx, dy);
+      const pull = Math.min(.25, 6 / Math.max(1, d)) * Math.max(0, 1 - (d / radius) ** 2);
+      button.style.setProperty('--pull-x', dx * pull + 'px');
+      button.style.setProperty('--pull-y', dy * pull + 'px');
+    });
+    stage.classList.add('tracking');
+  }
+
+  function trackPointer(event) {
+    if (!interactive.matches) return;
+    if (event.pointerType === 'touch') return rest();
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!frame) frame = requestAnimationFrame(paintPointer);
+  }
+  stage.addEventListener('pointermove', trackPointer);
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') rest();
+  });
+  stage.addEventListener('pointerleave', rest);
+  stage.addEventListener('pointercancel', rest);
+  stage.addEventListener('keydown', rest);
+  interactive.addEventListener('change', rest);
+  window.addEventListener('blur', rest);
+  window.addEventListener('scroll', rest, { passive: true });
+  window.addEventListener('resize', rest);
+</script>
+</body>
+</html>
