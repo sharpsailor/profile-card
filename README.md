@@ -59,9 +59,6 @@ An accessibility review checked control names and descriptions in Chrome's acces
 The same matrix was also run against the live site in Firefox (10 of 10 configurations passed, including the clipboard check).
 
 Manual checks by the author: the live site was opened in several desktop browsers and on a physical phone, and the layout, theme toggle, skill interaction and Copy Email behaved as expected.
-
-**Not covered:** screen readers (VoiceOver, NVDA) and automated Safari/WebKit runs.
-
 ## Project structure
 
 ```
